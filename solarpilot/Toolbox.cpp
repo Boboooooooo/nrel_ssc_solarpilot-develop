@@ -227,7 +227,7 @@ DTobj *DTobj::Now()
 	now = *localtime(&long_time);
 #endif
 	_year=now.tm_year+1900;  
-	_month=now.tm_mon;  
+	_month=now.tm_mon+1;  
 	_yday=now.tm_yday;  
 	_mday=now.tm_mday;
 	_wday=now.tm_wday; 
