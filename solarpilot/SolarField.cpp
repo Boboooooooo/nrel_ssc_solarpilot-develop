@@ -3916,6 +3916,19 @@ void SolarField::calcAllAimPoints(Vect &Sun, sim_params &P) //bool force_simple,
 	Hvector hsort;
 	vector<double> ysize;
     unordered_map<Receiver*, int> imsize_last_enabled;
+
+    //Sigma aiming and Probability shift read the stored image size of each
+    //heliostat in their aim point formulas but, unlike Image size priority, do
+    //not refresh it beforehand. Refresh it here so the first simulation after
+    //loading a project does not read stale (zero) image sizes, which would push
+    //Sigma aim points to the receiver edges and make consecutive runs inconsistent.
+    if(method == var_fluxsim::AIM_METHOD::SIGMA_AIMING
+       || method == var_fluxsim::AIM_METHOD::PROBABILITY_SHIFT)
+    {
+        for(int i=0; i<nh; i++)
+            SimulateHeliostatEfficiency(this, Sun, _heliostats.at(i), P);
+    }
+
 	if(method == var_fluxsim::AIM_METHOD::IMAGE_SIZE_PRIORITY)
     {
 		//Create a list of heliostats sorted by their Y image size
